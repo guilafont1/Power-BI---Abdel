@@ -1,0 +1,172 @@
+:root {
+  --bg: #f7f9fb;
+  --card-bg: #ffffff;
+  --border: #e4e8f0;
+  --text: #1f2d3d;
+  --muted: #6b7280;
+  --accent: #4f46e5;
+  --accent-soft: #eef2ff;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Inter", "Segoe UI", Arial, sans-serif;
+}
+
+.page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px 24px 40px;
+}
+
+h2 {
+  margin: 0 0 8px;
+}
+
+.filters-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px 16px 10px;
+  margin-bottom: 14px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 10px 18px;
+}
+
+.filter-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.filter-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.filter-label-small {
+  font-size: 11px;
+  color: var(--muted);
+  margin-bottom: 2px;
+}
+
+.year-shortcut {
+  margin-top: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.section-title {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 4px;
+  color: var(--text);
+}
+
+.section-subtitle {
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+  margin: 12px 0 20px;
+}
+
+.graph-container {
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.graph-section {
+  margin-top: 10px;
+}
+
+.graph-select-row {
+  margin-top: 4px;
+  margin-bottom: 4px;
+  max-width: 640px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 8px;
+}
+
+.filter-item--compact .Select-control {
+  min-height: 34px;
+}
+
+/* Largeur confortable pour tous les selects */
+.filter-item .Select-control,
+.graph-select-row .Select-control,
+.filters-card .Select-control {
+  width: 100% !important;
+}
+
+.kpi-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 14px;
+  box-shadow: 0 4px 12px rgba(31, 45, 61, 0.06);
+}
+
+.kpi-label {
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.kpi-value {
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.Select-control,
+.DateInput_input {
+  border-radius: 8px !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+.Select--multi .Select-value {
+  background: var(--accent-soft) !important;
+  border-color: var(--accent) !important;
+  color: var(--text) !important;
+}
+
+.graph-tabs {
+  margin-top: 4px;
+}
+
+.dash-tabs .tab {
+  padding: 6px 12px;
+}
+
+.dash-tabs .tab--selected {
+  border-bottom: 2px solid var(--accent);
+}
+
+.dash-graph {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 8px;
+  box-shadow: 0 6px 14px rgba(31, 45, 61, 0.05);
+}
+
+/* Supprime le gros contour du sélecteur de dates */
+.DateRangePickerInput__withBorder {
+  border: none !important;
+  box-shadow: none !important;
+}
+
