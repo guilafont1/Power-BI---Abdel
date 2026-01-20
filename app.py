@@ -148,7 +148,30 @@ app = Dash(__name__)
 
 app.layout = html.Div(
     [
-        html.H2("Dashboard Northwind (Python/Dash)"),
+        html.Div(
+            [
+                html.Div(
+                    [
+                        html.Div("Northwind Analytics", className="header-title"),
+                        html.Div(
+                            "Vue globale des ventes, des clients et des produits",
+                            className="header-subtitle",
+                        ),
+                        html.Div(
+                            [
+                                html.Span("Python · Dash", className="header-pill"),
+                                html.Span(
+                                    "Dataset Northwind", className="header-pill header-pill--soft"
+                                ),
+                            ],
+                            className="header-tags",
+                        ),
+                    ],
+                    className="header-content",
+                ),
+            ],
+            className="header",
+        ),
         html.Div(
             [
                 html.Div(
@@ -291,6 +314,14 @@ def update_dashboard(start_date, end_date, countries, categories, graph_choice):
         kpi_card("Produits non vendus (période)", f"{nb_produits_jamais}"),
     ]
 
+    # --- Figures ---
+    def _style_title(fig):
+        fig.update_layout(
+            title_font=dict(family="Inter, Segoe UI, Arial, sans-serif", size=16, color="#111827"),
+            title_x=0.01,
+        )
+        return fig
+
     ca_mensuel = df.groupby("ordermonth")["revenue"].sum().reset_index()
     fig_ca_mois = px.line(
         ca_mensuel,
@@ -299,8 +330,10 @@ def update_dashboard(start_date, end_date, countries, categories, graph_choice):
         title="Évolution du chiffre d'affaires par mois",
     )
     fig_ca_mois.update_traces(
-        hovertemplate="Mois : %{x|%m/%Y}<br>CA : %{y:,.0f} €<extra></extra>"
+        hovertemplate="Mois : %{x|%m/%Y}<br>CA : %{y:,.0f} €<extra></extra>",
+        line_color="#4f46e5",
     )
+    _style_title(fig_ca_mois)
 
     top_prod = (
         df.groupby(["productid", "productname"])["revenue"]
@@ -317,8 +350,10 @@ def update_dashboard(start_date, end_date, countries, categories, graph_choice):
         title="Top 10 produits par chiffre d'affaires",
     )
     fig_top_prod.update_traces(
-        hovertemplate="Produit : %{y}<br>CA : %{x:,.0f} €<extra></extra>"
+        hovertemplate="Produit : %{y}<br>CA : %{x:,.0f} €<extra></extra>",
+        marker_color="#22c55e",
     )
+    _style_title(fig_top_prod)
 
     ca_pays = df.groupby("country")["revenue"].sum().reset_index().sort_values("revenue", ascending=False)
     fig_ca_pays = px.bar(
@@ -328,8 +363,10 @@ def update_dashboard(start_date, end_date, countries, categories, graph_choice):
         title="Chiffre d'affaires par pays",
     )
     fig_ca_pays.update_traces(
-        hovertemplate="Pays : %{x}<br>CA : %{y:,.0f} €<extra></extra>"
+        hovertemplate="Pays : %{x}<br>CA : %{y:,.0f} €<extra></extra>",
+        marker_color="#f97316",
     )
+    _style_title(fig_ca_pays)
 
     top_clients = (
         df.groupby(["customerid", "companyname"])["revenue"]
@@ -346,8 +383,10 @@ def update_dashboard(start_date, end_date, countries, categories, graph_choice):
         title="Top 5 clients par chiffre d'affaires",
     )
     fig_top_clients.update_traces(
-        hovertemplate="Client : %{y}<br>CA : %{x:,.0f} €<extra></extra>"
+        hovertemplate="Client : %{y}<br>CA : %{x:,.0f} €<extra></extra>",
+        marker_color="#ec4899",
     )
+    _style_title(fig_top_clients)
 
     cmd_mois = df.groupby("ordermonth")["orderid"].nunique().reset_index()
     fig_cmd_mois = px.line(
@@ -357,8 +396,10 @@ def update_dashboard(start_date, end_date, countries, categories, graph_choice):
         title="Évolution du nombre de commandes par mois",
     )
     fig_cmd_mois.update_traces(
-        hovertemplate="Mois : %{x|%m/%Y}<br>Nombre de commandes : %{y}<extra></extra>"
+        hovertemplate="Mois : %{x|%m/%Y}<br>Nombre de commandes : %{y}<extra></extra>",
+        line_color="#0ea5e9",
     )
+    _style_title(fig_cmd_mois)
 
     delai = df.groupby("ordermonth")["delivery_days"].mean().reset_index()
     fig_delai = px.line(
@@ -368,8 +409,10 @@ def update_dashboard(start_date, end_date, countries, categories, graph_choice):
         title="Délai moyen de livraison par mois (en jours)",
     )
     fig_delai.update_traces(
-        hovertemplate="Mois : %{x|%m/%Y}<br>Délai moyen : %{y:,.1f} j<extra></extra>"
+        hovertemplate="Mois : %{x|%m/%Y}<br>Délai moyen : %{y:,.1f} j<extra></extra>",
+        line_color="#facc15",
     )
+    _style_title(fig_delai)
 
     # Taux de remise moyen par mois (pondéré par le montant brut)
     if not df.empty and df["gross_amount"].sum() > 0:
@@ -391,8 +434,10 @@ def update_dashboard(start_date, end_date, countries, categories, graph_choice):
         title="Taux de remise moyen par mois",
     )
     fig_remise.update_traces(
-        hovertemplate="Mois : %{x|%m/%Y}<br>Taux de remise : %{y:.1%}<extra></extra>"
+        hovertemplate="Mois : %{x|%m/%Y}<br>Taux de remise : %{y:.1%}<extra></extra>",
+        line_color="#e11d48",
     )
+    _style_title(fig_remise)
 
     # CA par catégorie
     ca_categorie = (
@@ -409,8 +454,10 @@ def update_dashboard(start_date, end_date, countries, categories, graph_choice):
         title="Chiffre d'affaires par catégorie de produits",
     )
     fig_ca_categorie.update_traces(
-        hovertemplate="Catégorie : %{y}<br>CA : %{x:,.0f} €<extra></extra>"
+        hovertemplate="Catégorie : %{y}<br>CA : %{x:,.0f} €<extra></extra>",
+        marker_color="#8b5cf6",
     )
+    _style_title(fig_ca_categorie)
 
     # CA par employé (nom complet)
     ca_employe = (
@@ -427,8 +474,10 @@ def update_dashboard(start_date, end_date, countries, categories, graph_choice):
         title="Chiffre d'affaires par employé",
     )
     fig_ca_employe.update_traces(
-        hovertemplate="Employé : %{y}<br>CA : %{x:,.0f} €<extra></extra>"
+        hovertemplate="Employé : %{y}<br>CA : %{x:,.0f} €<extra></extra>",
+        marker_color="#14b8a6",
     )
+    _style_title(fig_ca_employe)
 
     # Produits jamais commandés par catégorie
     jamais_par_cat = (
@@ -446,8 +495,10 @@ def update_dashboard(start_date, end_date, countries, categories, graph_choice):
         title="Produits non vendus sur la période (par catégorie)",
     )
     fig_produits_jamais.update_traces(
-        hovertemplate="Catégorie : %{y}<br>Produits non vendus : %{x}<extra></extra>"
+        hovertemplate="Catégorie : %{y}<br>Produits non vendus : %{x}<extra></extra>",
+        marker_color="#6b7280",
     )
+    _style_title(fig_produits_jamais)
 
     # Carte monde – vue d'ensemble du CA par pays
     fig_map = px.choropleth(
@@ -455,12 +506,13 @@ def update_dashboard(start_date, end_date, countries, categories, graph_choice):
         locations="country",
         locationmode="country names",
         color="revenue",
-        color_continuous_scale="Blues",
+        color_continuous_scale="Viridis",
         title="Vue d'ensemble mondiale - chiffre d'affaires par pays",
     )
     fig_map.update_traces(
         hovertemplate="Pays : %{location}<br>CA : %{z:,.0f} €<extra></extra>"
     )
+    _style_title(fig_map)
 
     # Clustering clients (RFM simplifiée) : choix automatique du meilleur k par silhouette
     clients_features = (
@@ -472,6 +524,28 @@ def update_dashboard(start_date, end_date, countries, categories, graph_choice):
         )
         .reset_index()
     )
+
+    # Produits les plus vendus par client (pour enrichir le hover des clusters)
+    top_products_per_client = (
+        df.groupby(["customerid", "companyname", "productname"])["revenue"]
+        .sum()
+        .reset_index()
+    )
+    top_products_per_client = (
+        top_products_per_client.sort_values(["customerid", "revenue"], ascending=[True, False])
+        .groupby(["customerid", "companyname"])
+        .head(3)
+        .groupby(["customerid", "companyname"])["productname"]
+        .apply(lambda s: ", ".join(s))
+        .reset_index(name="top_products")
+    )
+
+    clients_features = clients_features.merge(
+        top_products_per_client,
+        on=["customerid", "companyname"],
+        how="left",
+    )
+    clients_features["top_products"] = clients_features["top_products"].fillna("Non déterminé")
 
     n_clients = len(clients_features)
     if n_clients >= 3:
@@ -515,12 +589,7 @@ def update_dashboard(start_date, end_date, countries, categories, graph_choice):
             y="ca_client",
             color="cluster_label",
             hover_name="companyname",
-            hover_data={
-                "customerid": True,
-                "ca_client": ":.0f",
-                "nb_commandes": True,
-                "cluster_label": False,
-            },
+            custom_data=["customerid", "top_products"],
             title=(
                 "Segmentation des clients - CA vs nombre de commandes"
                 f"<br>Nombre de groupes retenu automatiquement : k = {best_k}"
@@ -537,6 +606,7 @@ def update_dashboard(start_date, end_date, countries, categories, graph_choice):
                 "Client : %{hovertext} (ID : %{customdata[0]})"
                 "<br>Nombre de commandes : %{x}"
                 "<br>Chiffre d'affaires : %{y:,.0f} €"
+                "<br>Top ventes : %{customdata[1]}"
                 "<extra></extra>"
             )
         )

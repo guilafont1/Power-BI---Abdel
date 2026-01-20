@@ -14,6 +14,55 @@ body {
   font-family: "Inter", "Segoe UI", Arial, sans-serif;
 }
 
+.header {
+  background: linear-gradient(135deg, #4f46e5, #0ea5e9);
+  border-radius: 18px;
+  padding: 18px 20px;
+  margin: 0 0 18px;
+  color: #ffffff;
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.18);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.header-content {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.header-title {
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.header-subtitle {
+  font-size: 13px;
+  opacity: 0.9;
+}
+
+.header-tags {
+  margin-top: 4px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.header-pill {
+  font-size: 11px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(4px);
+}
+
+.header-pill--soft {
+  background: rgba(248, 250, 252, 0.12);
+}
+
 .page {
   max-width: 1200px;
   margin: 0 auto;
