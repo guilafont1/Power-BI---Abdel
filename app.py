@@ -1,5 +1,6 @@
 from pathlib import Path
 from typing import Iterable, Optional, Tuple
+import os
 
 import pandas as pd
 import plotly.express as px
@@ -579,5 +580,6 @@ def update_dashboard(start_date, end_date, countries, categories, graph_choice):
 
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    port = int(os.environ.get("PORT", 8050))
+    app.run(host="0.0.0.0", port=port, debug=False)
 
